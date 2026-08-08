@@ -1,0 +1,154 @@
+<!DOCTYPE HTML>
+<!--
+	Landed by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Simulador del Algoritmo de Dijkstra</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload landing">
+		<div id="page-wrapper">
+
+			<!-- Header -->
+				<header id="header">
+					<h1 id="logo"><a href="index.html">Dijkstra Visualizer</a></h1>
+					<nav id="nav">
+						<ul>
+							<li><a href="#banner" class="scrolly">Inicio</a></li>
+							<li><a href="#simulacion" class="scrolly">Grafo Ejercicio</a></li>
+							<li><a href="#laboratorio" class="scrolly">Laboratorio Interactivo</a></li>
+						</ul>
+					</nav>
+				</header>
+
+			<!-- Banner -->
+				<section id="banner">
+					<div class="content">
+						<header>
+							<h2>Algoritmo de Dijkstra</h2>
+							<p>Aprende cómo funciona la ruta más corta paso a paso<br />
+							con explicaciones detalladas y gráficos interactivos.</p>
+						</header>
+						<span class="image"><img src="images/pic01.jpg" alt="" /></span>
+					</div>
+					<a href="#simulacion" class="goto-next scrolly">Siguiente</a>
+				</section>
+
+			<!-- Explicación del Grafo Predefinido -->
+				<section id="simulacion" class="wrapper style1 fade-up">
+					<div class="container">
+						<header class="major">
+							<h2>Explicación Paso a Paso del Grafo (A &rarr; F)</h2>
+							<p>Análisis guiado actualizando distancias mínimas y nodos predecesores.</p>
+						</header>
+
+						<div class="row gtr-uniform">
+							<!-- Columna del Canvas -->
+							<div class="col-6 col-12-medium" style="text-align: center;">
+								<canvas id="grafoCanvas" width="500" height="300" style="border: 2px solid #ffffff1a; border-radius: 8px; background: #1b1d2a; max-width: 100%;"></canvas>
+							</div>
+
+							<!-- Columna de la Explicación y Tabla -->
+							<div class="col-6 col-12-medium">
+								<div id="explicacionBox" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+									<h3 id="pasoTitulo" style="margin: 0 0 10px 0; color: #e3a857;">Paso 0: Estado Inicial</h3>
+									<p id="pasoTexto" style="margin: 0; font-size: 0.95em;">Cargando explicación...</p>
+								</div>
+
+								<div class="table-wrapper">
+									<table class="alt">
+										<thead>
+											<tr>
+												<th>Nodo</th>
+												<th>Distancia Acumulada</th>
+												<th>Predecesor</th>
+											</tr>
+										</thead>
+										<tbody id="tablaCuerpo">
+											<!-- Generado con JS -->
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+
+						<footer class="major" style="margin-top: 20px;">
+							<ul class="actions special">
+								<li><button id="btnAnt" class="button" onclick="cambiarPaso(-1)">Anterior</button></li>
+								<li><button id="btnSig" class="button primary" onclick="cambiarPaso(1)">Siguiente</button></li>
+								<li><button class="button alt" onclick="reiniciarPaso()">Reiniciar</button></li>
+								<li><a href="#laboratorio" class="button scrolly">Ir al Laboratorio</a></li>
+							</ul>
+						</footer>
+					</div>
+				</section>
+
+			<!-- Laboratorio Interactivo -->
+				<section id="laboratorio" class="wrapper style2 special fade">
+					<div class="container">
+						<header>
+							<h2>Laboratorio Interactivo de Grafos</h2>
+							<p>Selecciona o genera diferentes topologías para poner a prueba el algoritmo.</p>
+						</header>
+
+						<div class="row gtr-uniform gtr-50" style="margin-bottom: 25px;">
+							<div class="col-4 col-12-xsmall">
+								<label for="tipoTopologia">Tipo de Grafo</label>
+								<select id="tipoTopologia" onchange="generarGrafoPersonalizado()">
+									<option value="estrella">Topología Estrella</option>
+									<option value="ciclo">Topología Anillo / Ciclo</option>
+									<option value="malla">Topología Malla (Grid)</option>
+									<option value="lineal">Topología Bus / Lineal</option>
+								</select>
+							</div>
+							<div class="col-4 col-12-xsmall">
+								<label for="numNodos">Número de Nodos</label>
+								<select id="numNodos" onchange="generarGrafoPersonalizado()">
+									<option value="4">4 Nodos</option>
+									<option value="5" selected>5 Nodos</option>
+									<option value="6">6 Nodos</option>
+								</select>
+							</div>
+							<div class="col-4 col-12-xsmall" style="display: flex; align-items: flex-end;">
+								<button class="button primary fit" onclick="generarGrafoPersonalizado()">Generar Nuevo Grafo</button>
+							</div>
+						</div>
+
+						<div class="row gtr-uniform">
+							<div class="col-12" style="text-align: center;">
+								<canvas id="labCanvas" width="600" height="320" style="border: 2px solid #ffffff1a; border-radius: 8px; background: #1b1d2a; max-width: 100%;"></canvas>
+							</div>
+						</div>
+					</div>
+				</section>
+
+			<!-- Footer -->
+				<footer id="footer">
+					<ul class="copyright">
+						<li>&copy; Algoritmo de Dijkstra Interactivo.</li><li>Diseño base: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</footer>
+
+		</div>
+
+		<!-- Scripts Base -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/jquery.dropotron.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+		<!-- Script de Lógica Dijkstra y Grafo -->
+			<script src="assets/js/dijkstra.js"></script>
+
+	</body>
+</html>
